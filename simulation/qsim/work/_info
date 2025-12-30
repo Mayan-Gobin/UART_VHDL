@@ -1,0 +1,161 @@
+m255
+K3
+13
+cModel Technology
+Z0 dH:\bdoir007\Documents\CEG_3155\UART_Project\simulation\qsim
+venARdFF
+Z1 !s100 ^hE_A4XZ;3>gFS3ldJm1[2
+Z2 I6Bz7@iZK31[?1dLPiXLPH3
+Z3 V]MClLFdK<ZZZSS5:Xo1452
+Z4 dH:\bdoir007\Documents\CEG_3155\UART_Project\simulation\qsim
+Z5 w1764110702
+Z6 8UART.vo
+Z7 FUART.vo
+L0 31
+Z8 OV;L;10.1d;51
+r1
+31
+Z9 !s90 -work|work|UART.vo|
+Z10 o-work work -O0
+Z11 nen@a@rd@f@f
+Z12 !s108 1764110705.362000
+Z13 !s107 UART.vo|
+!i10b 1
+!s85 0
+!s101 -O0
+venARdFF_vlg_check_tst
+Z14 !s100 2IRZeb0<WdZ^HNi`0SjXl0
+Z15 I]9DK2QC2A55oY]kKUgzKl1
+Z16 VGSkn>L0nbQDi^6T1L>LgF1
+R4
+Z17 w1764110700
+Z18 8UART.vt
+Z19 FUART.vt
+L0 63
+R8
+r1
+31
+Z20 !s108 1764110705.914000
+Z21 !s107 UART.vt|
+Z22 !s90 -work|work|UART.vt|
+R10
+Z23 nen@a@rd@f@f_vlg_check_tst
+!i10b 1
+!s85 0
+!s101 -O0
+venARdFF_vlg_sample_tst
+Z24 !s100 Q>>Z]8`bilD:nWSIH2YVB0
+Z25 IGnPQP@bGdjzJWUI?E9]Gj3
+Z26 Vl9V7B=DgJ=ZUCob9>_gRz0
+R4
+R17
+R18
+R19
+L0 29
+R8
+r1
+31
+R20
+R21
+R22
+R10
+Z27 nen@a@rd@f@f_vlg_sample_tst
+!i10b 1
+!s85 0
+!s101 -O0
+venARdFF_vlg_vec_tst
+Z28 I]VX^3N]:oJCPR]8JdLK?:0
+Z29 V3SkiL82BS8O@M3WQ>SUD11
+R4
+R17
+R18
+R19
+Z30 L0 185
+R8
+r1
+31
+R20
+R21
+R22
+R10
+Z31 nen@a@rd@f@f_vlg_vec_tst
+Z32 !s100 i`af]T?Vf`aczK1=4C6>g2
+!i10b 1
+!s85 0
+!s101 -O0
+vuart_fsm
+Z33 !s100 6bohajTbh?nZZodeYQV=U3
+Z34 I6P3@9W2cX37]d]eX?`CKk2
+Z35 V7VQ:ic7`L6nQ3aYzMDgK30
+R4
+Z36 w1764604457
+R6
+R7
+L0 31
+R8
+r1
+31
+R9
+R10
+!i10b 1
+!s85 0
+Z37 !s108 1764604460.945000
+R13
+!s101 -O0
+vuart_fsm_vlg_check_tst
+!i10b 1
+Z38 !s100 LMDHBkIO@]e=<=_bMS3Q<1
+Z39 I>TTIzX7K?4acSQ=kVf=X`1
+Z40 V^YB?;2bYAWHB`hPh<h]be3
+R4
+Z41 w1764604455
+R18
+R19
+L0 63
+R8
+r1
+!s85 0
+31
+Z42 !s108 1764604461.263000
+Z43 !s107 UART.vt|
+R22
+!s101 -O0
+R10
+vuart_fsm_vlg_sample_tst
+!i10b 1
+Z44 !s100 ko5@KD^Ufk_Ed`<X<lKYE3
+Z45 IA9jJ3W@0EQ6DkSSfZP1M=3
+Z46 VbWQb9[L7WRY``e8`i;RP=2
+R4
+R41
+R18
+R19
+L0 29
+R8
+r1
+!s85 0
+31
+R42
+R43
+R22
+!s101 -O0
+R10
+vuart_fsm_vlg_vec_tst
+!i10b 1
+!s100 aC6kbZI57g2l4U?<W>aX?0
+IH7>UkEcLn_`Em^cA8LkC@0
+Z47 V^zLaA==GNS1i=7b=1;9IP2
+R4
+R41
+R18
+R19
+Z48 L0 193
+R8
+r1
+!s85 0
+31
+R42
+R43
+R22
+!s101 -O0
+R10

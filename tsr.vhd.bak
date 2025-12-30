@@ -1,0 +1,194 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.ALL;
+
+entity tsr is
+	port( in_clk : in STD_LOGIC;
+		in_shift : in STD_LOGIC;
+		in_reset : in STD_LOGIC;
+		in_load : in STD_LOGIC_VECTOR(7 downto 0);
+		in_serial : in STD_LOGIC;
+		out_serial : out STD_LOGIC;
+	);
+end entity tsr;
+
+architecture default of tsr is
+
+	signal int_d : STD_LOGIC_VECTOR(7 downto 0);
+	signal int_q : STD_LOGIC_VECTOR(7 downto 0);
+	
+	component enARdFF
+		port( i_reset	: in	STD_LOGIC;
+		i_d		: in	STD_LOGIC;
+		i_enable	: in	STD_LOGIC;
+		i_clock		: in	STD_LOGIC;
+		o_q, o_qBar	: out	STD_LOGIC
+		);
+	end component;
+	
+	component muxTwoToOne_1B
+		port(
+			i_a   : in  STD_LOGIC;
+         i_b   : in  STD_LOGIC;
+         i_sel : in  STD_LOGIC;
+         o_mux : out STD_LOGIC
+		);
+	end component;
+	
+	begin
+		
+	mux0 : muxTwoToOne_1B
+		port map(
+			i_a <= in_load(0),
+         i_b <= in_ser,
+         i_sel <= in_shift,
+         o_mux <= int_d(0)
+		);
+	
+	bit0 : enARdFF
+	port map(
+		i_reset <= in_reset,
+		i_d <= int_d(0),
+		i_enable	<= in_shift,
+		i_clock	<= in_clk,
+		o_q <= int_q(0),
+		o_qBar <= open
+	);
+	
+	mux1 : muxTwoToOne_1B
+		port map(
+			i_a <= in_load(1),
+         i_b <= int_q(0),
+         i_sel <= in_shift,
+         o_mux <= int_d(1)
+		);
+	
+	bit1 : enARdFF
+	port map(
+		i_reset <= in_reset,
+		i_d <= int_d(1),
+		i_enable	<= in_shift,
+		i_clock	<= in_clk,
+		o_q <= int_q(1),
+		o_qBar <= open
+	);
+	
+	mux2 : muxTwoToOne_1B
+		port map(
+			i_a <= in_load(2),
+         i_b <= int_q(1),
+         i_sel <= in_shift,
+         o_mux <= int_d(2)
+		);
+	
+	bit2 : enARdFF
+	port map(
+		i_reset <= in_reset,
+		i_d <= int_d(2),
+		i_enable	<= in_shift,
+		i_clock	<= in_clk,
+		o_q <= int_q(2),
+		o_qBar <= open
+	);
+	
+	mux3 : muxTwoToOne_1B
+		port map(
+			i_a <= in_load(3),
+         i_b <= int_q(2),
+         i_sel <= in_shift,
+         o_mux <= int_d(3)
+		);
+	
+	bit3 : enARdFF
+	port map(
+		i_reset <= in_reset,
+		i_d <= int_d(3),
+		i_enable	<= in_shift,
+		i_clock	<= in_clk,
+		o_q <= int_q(3),
+		o_qBar <= open
+	);
+	
+	mux4 : muxTwoToOne_1B
+		port map(
+			i_a <= in_load(4),
+         i_b <= int_q(3),
+         i_sel <= in_shift,
+         o_mux <= int_d(4)
+		);
+	
+	bit4 : enARdFF
+	port map(
+		i_reset <= in_reset,
+		i_d <= int_d(4),
+		i_enable	<= in_shift,
+		i_clock	<= in_clk,
+		o_q <= int_q(4),
+		o_qBar <= open
+	);
+	
+	mux5 : muxTwoToOne_1B
+		port map(
+			i_a <= in_load(5),
+         i_b <= int_q(4),
+         i_sel <= in_shift,
+         o_mux <= int_d(5)
+		);
+	
+	bit5 : enARdFF
+	port map(
+		i_reset <= in_reset,
+		i_d <= int_d(5),
+		i_enable	<= in_shift,
+		i_clock	<= in_clk,
+		o_q <= int_q(5),
+		o_qBar <= open
+	);
+	
+	mux6 : muxTwoToOne_1B
+		port map(
+			i_a <= in_load(6),
+         i_b <= int_q(5),
+         i_sel <= in_shift,
+         o_mux <= int_d(6)
+		);
+	
+	bit6 : enARdFF
+	port map(
+		i_reset <= in_reset,
+		i_d <= int_d(6),
+		i_enable	<= in_shift,
+		i_clock	<= in_clk,
+		o_q <= int_q(6),
+		o_qBar <= open
+	);
+	
+	mux7 : muxTwoToOne_1B
+		port map(
+			i_a <= in_load(7),
+         i_b <= int_q(6),
+         i_sel <= in_shift,
+         o_mux <= int_d(7)
+		);
+	
+	bit7 : enARdFF
+	port map(
+		i_reset <= in_reset,
+		i_d <= int_d(7),
+		i_enable	<= in_shift,
+		i_clock	<= in_clk,
+		o_q <= int_q(7),
+		o_qBar <= open
+	);
+	
+	out_serial <= int_q(7);
+	end architecture;
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

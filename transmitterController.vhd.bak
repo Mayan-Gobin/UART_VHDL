@@ -1,0 +1,74 @@
+entity transmitterControl is
+	port( in_TDRE : in STD_LOGIC;
+			in_counterDone : in STD_LOGIC;
+			in_resetBar : in STD_LOGIC;
+			in_clk : in STD_LOGIC;
+			out_tsrShift : out STD_LOGIC;
+			out_tsrLoad : out STD_LOGIC;
+			out_counterEnable : out STD_LOGIC;
+			out_sel0 : out STD_LOGIC;
+			out_sel1 : out STD_LOGIC
+	);
+end entity transmitterControl;
+
+architecture default of transmitterControl is
+	
+	signal int_y : STD_LOGIC_VECTOR(4 downto 0);
+	
+	component enARdFF
+		port(
+		i_resetBar	: in	STD_LOGIC;
+		i_d		: in	STD_LOGIC;
+		i_enable	: in	STD_LOGIC;
+		i_clock		: in	STD_LOGIC;
+		o_q, o_qBar	: out	STD_LOGIC
+		);
+	end component;
+	
+	begin
+	
+	y0 : enARdFF
+	port map( i_resetBar => in_resetBar;
+		i_d => int_y(3) or (int_y(0) and in_TDRE);
+		i_enable => '1';
+		i_clock => in_clk;
+		o_q => int_y(0);
+		o_qBar => open
+	);
+	 
+	y1 : enARdFF
+	port map( i_resetBar => in_resetBar;
+		i_d => int_y(4);
+		i_enable => '1';
+		i_clock => in_clk;
+		o_q => int_y(1);
+		o_qBar => open
+	);
+	
+	y2 : enARdFF
+	port map( i_resetBar => in_resetBar;
+		i_d => int_y(1) or (int_y(2) and not(in_counterDone));
+		i_enable => '1';
+		i_clock => in_clk;
+		o_q => int_y(2);
+		o_qBar => open
+	);
+	
+	y3 : enARdFF
+	port map( i_resetBar => in_resetBar;
+		i_d => int_y(2) and not(in_counterDone);
+		i_enable => '1';
+		i_clock => in_clk;
+		o_q => int_y(3);
+		o_qBar => open
+	);
+	
+	y4 : enARdFF
+	port map( i_resetBar => in_resetBar;
+		i_d => int_y(0);
+		i_enable => '1';
+		i_clock => in_clk;
+		o_q => int_y(4);
+		o_qBar => open
+	);
+end architecture;

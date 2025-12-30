@@ -1,0 +1,1063 @@
+TimeQuest Timing Analyzer report for UART
+Mon Dec 01 19:46:37 2025
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow 1200mV 85C Model Fmax Summary
+  6. Timing Closure Recommendations
+  7. Slow 1200mV 85C Model Setup Summary
+  8. Slow 1200mV 85C Model Hold Summary
+  9. Slow 1200mV 85C Model Recovery Summary
+ 10. Slow 1200mV 85C Model Removal Summary
+ 11. Slow 1200mV 85C Model Minimum Pulse Width Summary
+ 12. Slow 1200mV 85C Model Setup: 'in_clk'
+ 13. Slow 1200mV 85C Model Hold: 'in_clk'
+ 14. Slow 1200mV 85C Model Minimum Pulse Width: 'in_clk'
+ 15. Setup Times
+ 16. Hold Times
+ 17. Clock to Output Times
+ 18. Minimum Clock to Output Times
+ 19. Slow 1200mV 85C Model Metastability Report
+ 20. Slow 1200mV 0C Model Fmax Summary
+ 21. Slow 1200mV 0C Model Setup Summary
+ 22. Slow 1200mV 0C Model Hold Summary
+ 23. Slow 1200mV 0C Model Recovery Summary
+ 24. Slow 1200mV 0C Model Removal Summary
+ 25. Slow 1200mV 0C Model Minimum Pulse Width Summary
+ 26. Slow 1200mV 0C Model Setup: 'in_clk'
+ 27. Slow 1200mV 0C Model Hold: 'in_clk'
+ 28. Slow 1200mV 0C Model Minimum Pulse Width: 'in_clk'
+ 29. Setup Times
+ 30. Hold Times
+ 31. Clock to Output Times
+ 32. Minimum Clock to Output Times
+ 33. Slow 1200mV 0C Model Metastability Report
+ 34. Fast 1200mV 0C Model Setup Summary
+ 35. Fast 1200mV 0C Model Hold Summary
+ 36. Fast 1200mV 0C Model Recovery Summary
+ 37. Fast 1200mV 0C Model Removal Summary
+ 38. Fast 1200mV 0C Model Minimum Pulse Width Summary
+ 39. Fast 1200mV 0C Model Setup: 'in_clk'
+ 40. Fast 1200mV 0C Model Hold: 'in_clk'
+ 41. Fast 1200mV 0C Model Minimum Pulse Width: 'in_clk'
+ 42. Setup Times
+ 43. Hold Times
+ 44. Clock to Output Times
+ 45. Minimum Clock to Output Times
+ 46. Fast 1200mV 0C Model Metastability Report
+ 47. Multicorner Timing Analysis Summary
+ 48. Setup Times
+ 49. Hold Times
+ 50. Clock to Output Times
+ 51. Minimum Clock to Output Times
+ 52. Board Trace Model Assignments
+ 53. Input Transition Times
+ 54. Signal Integrity Metrics (Slow 1200mv 0c Model)
+ 55. Signal Integrity Metrics (Slow 1200mv 85c Model)
+ 56. Signal Integrity Metrics (Fast 1200mv 0c Model)
+ 57. Setup Transfers
+ 58. Hold Transfers
+ 59. Report TCCS
+ 60. Report RSKM
+ 61. Unconstrained Paths
+ 62. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; UART                                                              ;
+; Device Family      ; Cyclone IV E                                                      ;
+; Device Name        ; EP4CE115F29C7                                                     ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Enabled                                                           ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 20     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                             ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+------------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets    ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+------------+
+; in_clk     ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { in_clk } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Fmax Summary                                                                        ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note                                                          ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; 525.21 MHz ; 250.0 MHz       ; in_clk     ; limit due to minimum period restriction (max I/O toggle rate) ;
++------------+-----------------+------------+---------------------------------------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
+----------------------------------
+; Timing Closure Recommendations ;
+----------------------------------
+HTML report is unavailable in plain text report export.
+
+
++-------------------------------------+
+; Slow 1200mV 85C Model Setup Summary ;
++--------+--------+-------------------+
+; Clock  ; Slack  ; End Point TNS     ;
++--------+--------+-------------------+
+; in_clk ; -0.904 ; -1.300            ;
++--------+--------+-------------------+
+
+
++------------------------------------+
+; Slow 1200mV 85C Model Hold Summary ;
++--------+-------+-------------------+
+; Clock  ; Slack ; End Point TNS     ;
++--------+-------+-------------------+
+; in_clk ; 0.458 ; 0.000             ;
++--------+-------+-------------------+
+
+
+------------------------------------------
+; Slow 1200mV 85C Model Recovery Summary ;
+------------------------------------------
+No paths to report.
+
+
+-----------------------------------------
+; Slow 1200mV 85C Model Removal Summary ;
+-----------------------------------------
+No paths to report.
+
+
++---------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width Summary ;
++--------+--------+---------------------------------+
+; Clock  ; Slack  ; End Point TNS                   ;
++--------+--------+---------------------------------+
+; in_clk ; -3.000 ; -15.850                         ;
++--------+--------+---------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Setup: 'in_clk'                                                                                    ;
++--------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node           ; To Node             ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; -0.904 ; enARdFF:dFF_6|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.821      ;
+; -0.755 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.672      ;
+; -0.748 ; enARdFF:dFF_7|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.665      ;
+; -0.728 ; enARdFF:dFF_0|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.645      ;
+; -0.575 ; enARdFF:dFF_9|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.492      ;
+; -0.571 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.488      ;
+; -0.527 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.444      ;
+; -0.405 ; enARdFF:dFF_2|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.322      ;
+; -0.369 ; enARdFF:dFF_8|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.286      ;
+; -0.295 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.212      ;
+; -0.261 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.178      ;
+; -0.227 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.144      ;
+; -0.085 ; enARdFF:dFF_9|int_q ; enARdFF:dFF_5|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 1.002      ;
+; -0.050 ; enARdFF:dFF_0|int_q ; enARdFF:dFF_1|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 0.967      ;
+; 0.068  ; enARdFF:dFF_5|int_q ; enARdFF:dFF_8|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 0.849      ;
+; 0.068  ; enARdFF:dFF_5|int_q ; enARdFF:dFF_7|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 0.849      ;
+; 0.070  ; enARdFF:dFF_5|int_q ; enARdFF:dFF_6|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 0.847      ;
+; 0.071  ; enARdFF:dFF_1|int_q ; enARdFF:dFF_3|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 0.846      ;
+; 0.071  ; enARdFF:dFF_1|int_q ; enARdFF:dFF_2|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 0.846      ;
+; 0.072  ; enARdFF:dFF_1|int_q ; enARdFF:dFF_4|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 0.845      ;
+; 0.094  ; enARdFF:dFF_2|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.081     ; 0.823      ;
++--------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Hold: 'in_clk'                                                                                    ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node           ; To Node             ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; 0.458 ; enARdFF:dFF_2|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 0.725      ;
+; 0.472 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_6|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 0.739      ;
+; 0.473 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_4|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 0.740      ;
+; 0.474 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_3|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 0.741      ;
+; 0.474 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_8|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 0.741      ;
+; 0.474 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_2|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 0.741      ;
+; 0.475 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_7|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 0.742      ;
+; 0.620 ; enARdFF:dFF_0|int_q ; enARdFF:dFF_1|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 0.887      ;
+; 0.627 ; enARdFF:dFF_9|int_q ; enARdFF:dFF_5|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 0.894      ;
+; 0.725 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 0.992      ;
+; 0.755 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 1.022      ;
+; 0.802 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 1.069      ;
+; 0.839 ; enARdFF:dFF_8|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 1.106      ;
+; 0.902 ; enARdFF:dFF_0|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 1.169      ;
+; 0.948 ; enARdFF:dFF_2|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 1.215      ;
+; 1.071 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 1.338      ;
+; 1.092 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 1.359      ;
+; 1.102 ; enARdFF:dFF_9|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 1.369      ;
+; 1.155 ; enARdFF:dFF_7|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 1.422      ;
+; 1.218 ; enARdFF:dFF_6|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 1.485      ;
+; 1.274 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.081      ; 1.541      ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width: 'in_clk'                                                            ;
++--------+--------------+----------------+------------------+--------+------------+------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock  ; Clock Edge ; Target                       ;
++--------+--------------+----------------+------------------+--------+------------+------------------------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; in_clk ; Rise       ; in_clk                       ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_0|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_1|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_2|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_3|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_4|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_5|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_6|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_7|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_8|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_9|int_q          ;
+; 0.258  ; 0.446        ; 0.188          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_0|int_q          ;
+; 0.258  ; 0.446        ; 0.188          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_1|int_q          ;
+; 0.258  ; 0.446        ; 0.188          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_2|int_q          ;
+; 0.258  ; 0.446        ; 0.188          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_3|int_q          ;
+; 0.258  ; 0.446        ; 0.188          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_4|int_q          ;
+; 0.258  ; 0.446        ; 0.188          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_5|int_q          ;
+; 0.258  ; 0.446        ; 0.188          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_6|int_q          ;
+; 0.258  ; 0.446        ; 0.188          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_7|int_q          ;
+; 0.258  ; 0.446        ; 0.188          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_8|int_q          ;
+; 0.258  ; 0.446        ; 0.188          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_9|int_q          ;
+; 0.332  ; 0.552        ; 0.220          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_0|int_q          ;
+; 0.332  ; 0.552        ; 0.220          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_1|int_q          ;
+; 0.332  ; 0.552        ; 0.220          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_2|int_q          ;
+; 0.332  ; 0.552        ; 0.220          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_3|int_q          ;
+; 0.332  ; 0.552        ; 0.220          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_4|int_q          ;
+; 0.332  ; 0.552        ; 0.220          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_5|int_q          ;
+; 0.332  ; 0.552        ; 0.220          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_6|int_q          ;
+; 0.332  ; 0.552        ; 0.220          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_7|int_q          ;
+; 0.332  ; 0.552        ; 0.220          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_8|int_q          ;
+; 0.332  ; 0.552        ; 0.220          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_9|int_q          ;
+; 0.394  ; 0.394        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~input|o               ;
+; 0.408  ; 0.408        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~inputclkctrl|inclk[0] ;
+; 0.408  ; 0.408        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~inputclkctrl|outclk   ;
+; 0.411  ; 0.411        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_0|int_q|clk              ;
+; 0.411  ; 0.411        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_1|int_q|clk              ;
+; 0.411  ; 0.411        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_2|int_q|clk              ;
+; 0.411  ; 0.411        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_3|int_q|clk              ;
+; 0.411  ; 0.411        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_4|int_q|clk              ;
+; 0.411  ; 0.411        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_5|int_q|clk              ;
+; 0.411  ; 0.411        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_6|int_q|clk              ;
+; 0.411  ; 0.411        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_7|int_q|clk              ;
+; 0.411  ; 0.411        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_8|int_q|clk              ;
+; 0.411  ; 0.411        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_9|int_q|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~input|i               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~input|i               ;
+; 0.588  ; 0.588        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_0|int_q|clk              ;
+; 0.588  ; 0.588        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_1|int_q|clk              ;
+; 0.588  ; 0.588        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_2|int_q|clk              ;
+; 0.588  ; 0.588        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_3|int_q|clk              ;
+; 0.588  ; 0.588        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_4|int_q|clk              ;
+; 0.588  ; 0.588        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_5|int_q|clk              ;
+; 0.588  ; 0.588        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_6|int_q|clk              ;
+; 0.588  ; 0.588        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_7|int_q|clk              ;
+; 0.588  ; 0.588        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_8|int_q|clk              ;
+; 0.588  ; 0.588        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_9|int_q|clk              ;
+; 0.592  ; 0.592        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~inputclkctrl|inclk[0] ;
+; 0.592  ; 0.592        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~inputclkctrl|outclk   ;
+; 0.606  ; 0.606        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~input|o               ;
++--------+--------------+----------------+------------------+--------+------------+------------------------------+
+
+
++-------------------------------------------------------------------------------+
+; Setup Times                                                                   ;
++-------------------+------------+-------+-------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------------+------------+-------+-------+------------+-----------------+
+; in_changeDetected ; in_clk     ; 1.624 ; 1.934 ; Rise       ; in_clk          ;
+; in_state[*]       ; in_clk     ; 1.290 ; 1.637 ; Rise       ; in_clk          ;
+;  in_state[0]      ; in_clk     ; 1.290 ; 1.637 ; Rise       ; in_clk          ;
+;  in_state[1]      ; in_clk     ; 0.814 ; 1.205 ; Rise       ; in_clk          ;
++-------------------+------------+-------+-------+------------+-----------------+
+
+
++---------------------------------------------------------------------------------+
+; Hold Times                                                                      ;
++-------------------+------------+--------+--------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------------+------------+--------+--------+------------+-----------------+
+; in_changeDetected ; in_clk     ; -0.379 ; -0.732 ; Rise       ; in_clk          ;
+; in_state[*]       ; in_clk     ; -0.376 ; -0.722 ; Rise       ; in_clk          ;
+;  in_state[0]      ; in_clk     ; -0.781 ; -1.115 ; Rise       ; in_clk          ;
+;  in_state[1]      ; in_clk     ; -0.376 ; -0.722 ; Rise       ; in_clk          ;
++-------------------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; out_sel[*]  ; in_clk     ; 8.194 ; 8.192 ; Rise       ; in_clk          ;
+;  out_sel[0] ; in_clk     ; 7.738 ; 7.717 ; Rise       ; in_clk          ;
+;  out_sel[1] ; in_clk     ; 8.194 ; 8.192 ; Rise       ; in_clk          ;
+;  out_sel[2] ; in_clk     ; 8.159 ; 8.075 ; Rise       ; in_clk          ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                           ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; out_sel[*]  ; in_clk     ; 6.912 ; 6.927 ; Rise       ; in_clk          ;
+;  out_sel[0] ; in_clk     ; 6.912 ; 6.927 ; Rise       ; in_clk          ;
+;  out_sel[1] ; in_clk     ; 7.069 ; 7.092 ; Rise       ; in_clk          ;
+;  out_sel[2] ; in_clk     ; 7.518 ; 7.494 ; Rise       ; in_clk          ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
+----------------------------------------------
+; Slow 1200mV 85C Model Metastability Report ;
+----------------------------------------------
+No synchronizer chains to report.
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Fmax Summary                                                                         ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note                                                          ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; 585.14 MHz ; 250.0 MHz       ; in_clk     ; limit due to minimum period restriction (max I/O toggle rate) ;
++------------+-----------------+------------+---------------------------------------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++------------------------------------+
+; Slow 1200mV 0C Model Setup Summary ;
++--------+--------+------------------+
+; Clock  ; Slack  ; End Point TNS    ;
++--------+--------+------------------+
+; in_clk ; -0.709 ; -0.839           ;
++--------+--------+------------------+
+
+
++-----------------------------------+
+; Slow 1200mV 0C Model Hold Summary ;
++--------+-------+------------------+
+; Clock  ; Slack ; End Point TNS    ;
++--------+-------+------------------+
+; in_clk ; 0.421 ; 0.000            ;
++--------+-------+------------------+
+
+
+-----------------------------------------
+; Slow 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Slow 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width Summary ;
++--------+--------+--------------------------------+
+; Clock  ; Slack  ; End Point TNS                  ;
++--------+--------+--------------------------------+
+; in_clk ; -3.000 ; -15.850                        ;
++--------+--------+--------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Setup: 'in_clk'                                                                                     ;
++--------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node           ; To Node             ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; -0.709 ; enARdFF:dFF_6|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.635      ;
+; -0.591 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.517      ;
+; -0.575 ; enARdFF:dFF_7|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.501      ;
+; -0.547 ; enARdFF:dFF_0|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.473      ;
+; -0.428 ; enARdFF:dFF_9|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.354      ;
+; -0.423 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.349      ;
+; -0.397 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.323      ;
+; -0.281 ; enARdFF:dFF_2|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.207      ;
+; -0.225 ; enARdFF:dFF_8|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.151      ;
+; -0.180 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.106      ;
+; -0.130 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.056      ;
+; -0.100 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 1.026      ;
+; 0.012  ; enARdFF:dFF_9|int_q ; enARdFF:dFF_5|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 0.914      ;
+; 0.063  ; enARdFF:dFF_0|int_q ; enARdFF:dFF_1|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 0.863      ;
+; 0.161  ; enARdFF:dFF_5|int_q ; enARdFF:dFF_7|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 0.765      ;
+; 0.162  ; enARdFF:dFF_5|int_q ; enARdFF:dFF_8|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 0.764      ;
+; 0.164  ; enARdFF:dFF_5|int_q ; enARdFF:dFF_6|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 0.762      ;
+; 0.165  ; enARdFF:dFF_1|int_q ; enARdFF:dFF_3|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 0.761      ;
+; 0.165  ; enARdFF:dFF_1|int_q ; enARdFF:dFF_2|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 0.761      ;
+; 0.167  ; enARdFF:dFF_1|int_q ; enARdFF:dFF_4|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 0.759      ;
+; 0.186  ; enARdFF:dFF_2|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.073     ; 0.740      ;
++--------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Hold: 'in_clk'                                                                                     ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node           ; To Node             ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; 0.421 ; enARdFF:dFF_2|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.665      ;
+; 0.435 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_4|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.679      ;
+; 0.435 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_6|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.679      ;
+; 0.436 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_3|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.680      ;
+; 0.436 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_2|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.680      ;
+; 0.437 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_8|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.681      ;
+; 0.438 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_7|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.682      ;
+; 0.571 ; enARdFF:dFF_0|int_q ; enARdFF:dFF_1|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.815      ;
+; 0.572 ; enARdFF:dFF_9|int_q ; enARdFF:dFF_5|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.816      ;
+; 0.660 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.904      ;
+; 0.702 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.946      ;
+; 0.723 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 0.967      ;
+; 0.782 ; enARdFF:dFF_8|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 1.026      ;
+; 0.815 ; enARdFF:dFF_0|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 1.059      ;
+; 0.856 ; enARdFF:dFF_2|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 1.100      ;
+; 0.971 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 1.215      ;
+; 0.993 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 1.237      ;
+; 1.000 ; enARdFF:dFF_9|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 1.244      ;
+; 1.061 ; enARdFF:dFF_7|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 1.305      ;
+; 1.117 ; enARdFF:dFF_6|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 1.361      ;
+; 1.157 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.073      ; 1.401      ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width: 'in_clk'                                                             ;
++--------+--------------+----------------+------------------+--------+------------+------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock  ; Clock Edge ; Target                       ;
++--------+--------------+----------------+------------------+--------+------------+------------------------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; in_clk ; Rise       ; in_clk                       ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_0|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_1|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_2|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_3|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_4|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_5|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_6|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_7|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_8|int_q          ;
+; -1.285 ; 1.000        ; 2.285          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_9|int_q          ;
+; 0.279  ; 0.465        ; 0.186          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_0|int_q          ;
+; 0.279  ; 0.465        ; 0.186          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_1|int_q          ;
+; 0.279  ; 0.465        ; 0.186          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_2|int_q          ;
+; 0.279  ; 0.465        ; 0.186          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_3|int_q          ;
+; 0.279  ; 0.465        ; 0.186          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_4|int_q          ;
+; 0.279  ; 0.465        ; 0.186          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_5|int_q          ;
+; 0.279  ; 0.465        ; 0.186          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_6|int_q          ;
+; 0.279  ; 0.465        ; 0.186          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_7|int_q          ;
+; 0.279  ; 0.465        ; 0.186          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_8|int_q          ;
+; 0.279  ; 0.465        ; 0.186          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_9|int_q          ;
+; 0.315  ; 0.533        ; 0.218          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_0|int_q          ;
+; 0.315  ; 0.533        ; 0.218          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_1|int_q          ;
+; 0.315  ; 0.533        ; 0.218          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_2|int_q          ;
+; 0.315  ; 0.533        ; 0.218          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_3|int_q          ;
+; 0.315  ; 0.533        ; 0.218          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_4|int_q          ;
+; 0.315  ; 0.533        ; 0.218          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_5|int_q          ;
+; 0.315  ; 0.533        ; 0.218          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_6|int_q          ;
+; 0.315  ; 0.533        ; 0.218          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_7|int_q          ;
+; 0.315  ; 0.533        ; 0.218          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_8|int_q          ;
+; 0.315  ; 0.533        ; 0.218          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_9|int_q          ;
+; 0.416  ; 0.416        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~input|o               ;
+; 0.422  ; 0.422        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~inputclkctrl|inclk[0] ;
+; 0.422  ; 0.422        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~inputclkctrl|outclk   ;
+; 0.427  ; 0.427        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_0|int_q|clk              ;
+; 0.427  ; 0.427        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_1|int_q|clk              ;
+; 0.427  ; 0.427        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_2|int_q|clk              ;
+; 0.427  ; 0.427        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_3|int_q|clk              ;
+; 0.427  ; 0.427        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_4|int_q|clk              ;
+; 0.427  ; 0.427        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_5|int_q|clk              ;
+; 0.427  ; 0.427        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_6|int_q|clk              ;
+; 0.427  ; 0.427        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_7|int_q|clk              ;
+; 0.427  ; 0.427        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_8|int_q|clk              ;
+; 0.427  ; 0.427        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_9|int_q|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~input|i               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~input|i               ;
+; 0.573  ; 0.573        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_0|int_q|clk              ;
+; 0.573  ; 0.573        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_1|int_q|clk              ;
+; 0.573  ; 0.573        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_2|int_q|clk              ;
+; 0.573  ; 0.573        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_3|int_q|clk              ;
+; 0.573  ; 0.573        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_4|int_q|clk              ;
+; 0.573  ; 0.573        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_5|int_q|clk              ;
+; 0.573  ; 0.573        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_6|int_q|clk              ;
+; 0.573  ; 0.573        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_7|int_q|clk              ;
+; 0.573  ; 0.573        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_8|int_q|clk              ;
+; 0.573  ; 0.573        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_9|int_q|clk              ;
+; 0.578  ; 0.578        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~inputclkctrl|inclk[0] ;
+; 0.578  ; 0.578        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~inputclkctrl|outclk   ;
+; 0.584  ; 0.584        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~input|o               ;
++--------+--------------+----------------+------------------+--------+------------+------------------------------+
+
+
++-------------------------------------------------------------------------------+
+; Setup Times                                                                   ;
++-------------------+------------+-------+-------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------------+------------+-------+-------+------------+-----------------+
+; in_changeDetected ; in_clk     ; 1.378 ; 1.611 ; Rise       ; in_clk          ;
+; in_state[*]       ; in_clk     ; 1.084 ; 1.329 ; Rise       ; in_clk          ;
+;  in_state[0]      ; in_clk     ; 1.084 ; 1.329 ; Rise       ; in_clk          ;
+;  in_state[1]      ; in_clk     ; 0.649 ; 0.940 ; Rise       ; in_clk          ;
++-------------------+------------+-------+-------+------------+-----------------+
+
+
++---------------------------------------------------------------------------------+
+; Hold Times                                                                      ;
++-------------------+------------+--------+--------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------------+------------+--------+--------+------------+-----------------+
+; in_changeDetected ; in_clk     ; -0.265 ; -0.521 ; Rise       ; in_clk          ;
+; in_state[*]       ; in_clk     ; -0.251 ; -0.518 ; Rise       ; in_clk          ;
+;  in_state[0]      ; in_clk     ; -0.634 ; -0.861 ; Rise       ; in_clk          ;
+;  in_state[1]      ; in_clk     ; -0.251 ; -0.518 ; Rise       ; in_clk          ;
++-------------------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; out_sel[*]  ; in_clk     ; 7.457 ; 7.344 ; Rise       ; in_clk          ;
+;  out_sel[0] ; in_clk     ; 7.017 ; 6.922 ; Rise       ; in_clk          ;
+;  out_sel[1] ; in_clk     ; 7.457 ; 7.344 ; Rise       ; in_clk          ;
+;  out_sel[2] ; in_clk     ; 7.436 ; 7.245 ; Rise       ; in_clk          ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                           ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; out_sel[*]  ; in_clk     ; 6.231 ; 6.204 ; Rise       ; in_clk          ;
+;  out_sel[0] ; in_clk     ; 6.231 ; 6.204 ; Rise       ; in_clk          ;
+;  out_sel[1] ; in_clk     ; 6.386 ; 6.350 ; Rise       ; in_clk          ;
+;  out_sel[2] ; in_clk     ; 6.811 ; 6.710 ; Rise       ; in_clk          ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
+---------------------------------------------
+; Slow 1200mV 0C Model Metastability Report ;
+---------------------------------------------
+No synchronizer chains to report.
+
+
++------------------------------------+
+; Fast 1200mV 0C Model Setup Summary ;
++--------+-------+-------------------+
+; Clock  ; Slack ; End Point TNS     ;
++--------+-------+-------------------+
+; in_clk ; 0.068 ; 0.000             ;
++--------+-------+-------------------+
+
+
++-----------------------------------+
+; Fast 1200mV 0C Model Hold Summary ;
++--------+-------+------------------+
+; Clock  ; Slack ; End Point TNS    ;
++--------+-------+------------------+
+; in_clk ; 0.202 ; 0.000            ;
++--------+-------+------------------+
+
+
+-----------------------------------------
+; Fast 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Fast 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width Summary ;
++--------+--------+--------------------------------+
+; Clock  ; Slack  ; End Point TNS                  ;
++--------+--------+--------------------------------+
+; in_clk ; -3.000 ; -13.610                        ;
++--------+--------+--------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Setup: 'in_clk'                                                                                    ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node           ; To Node             ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; 0.068 ; enARdFF:dFF_6|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.876      ;
+; 0.150 ; enARdFF:dFF_0|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.794      ;
+; 0.151 ; enARdFF:dFF_7|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.793      ;
+; 0.155 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.789      ;
+; 0.248 ; enARdFF:dFF_9|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.696      ;
+; 0.250 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.694      ;
+; 0.279 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.665      ;
+; 0.324 ; enARdFF:dFF_8|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.620      ;
+; 0.335 ; enARdFF:dFF_2|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.609      ;
+; 0.380 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.564      ;
+; 0.390 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.554      ;
+; 0.394 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.550      ;
+; 0.477 ; enARdFF:dFF_0|int_q ; enARdFF:dFF_1|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.467      ;
+; 0.488 ; enARdFF:dFF_9|int_q ; enARdFF:dFF_5|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.456      ;
+; 0.538 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_7|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.406      ;
+; 0.539 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_8|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.405      ;
+; 0.540 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_2|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.404      ;
+; 0.541 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_3|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.403      ;
+; 0.541 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_6|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.403      ;
+; 0.544 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_4|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.400      ;
+; 0.554 ; enARdFF:dFF_2|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 1.000        ; -0.043     ; 0.390      ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Hold: 'in_clk'                                                                                     ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node           ; To Node             ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+; 0.202 ; enARdFF:dFF_2|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.329      ;
+; 0.209 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_4|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.336      ;
+; 0.210 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_3|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.337      ;
+; 0.210 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_6|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.337      ;
+; 0.211 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_8|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.338      ;
+; 0.211 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_2|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.338      ;
+; 0.212 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_7|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.339      ;
+; 0.269 ; enARdFF:dFF_0|int_q ; enARdFF:dFF_1|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.396      ;
+; 0.275 ; enARdFF:dFF_9|int_q ; enARdFF:dFF_5|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.402      ;
+; 0.334 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.461      ;
+; 0.334 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_9|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.461      ;
+; 0.372 ; enARdFF:dFF_8|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.499      ;
+; 0.378 ; enARdFF:dFF_1|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.505      ;
+; 0.421 ; enARdFF:dFF_0|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.548      ;
+; 0.444 ; enARdFF:dFF_2|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.571      ;
+; 0.501 ; enARdFF:dFF_4|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.628      ;
+; 0.506 ; enARdFF:dFF_3|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.633      ;
+; 0.512 ; enARdFF:dFF_9|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.639      ;
+; 0.524 ; enARdFF:dFF_7|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.651      ;
+; 0.555 ; enARdFF:dFF_6|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.682      ;
+; 0.591 ; enARdFF:dFF_5|int_q ; enARdFF:dFF_0|int_q ; in_clk       ; in_clk      ; 0.000        ; 0.043      ; 0.718      ;
++-------+---------------------+---------------------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width: 'in_clk'                                                             ;
++--------+--------------+----------------+------------------+--------+------------+------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock  ; Clock Edge ; Target                       ;
++--------+--------------+----------------+------------------+--------+------------+------------------------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; in_clk ; Rise       ; in_clk                       ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_0|int_q          ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_1|int_q          ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_2|int_q          ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_3|int_q          ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_4|int_q          ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_5|int_q          ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_6|int_q          ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_7|int_q          ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_8|int_q          ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; in_clk ; Rise       ; enARdFF:dFF_9|int_q          ;
+; -0.061 ; 0.123        ; 0.184          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_0|int_q          ;
+; -0.061 ; 0.123        ; 0.184          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_1|int_q          ;
+; -0.061 ; 0.123        ; 0.184          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_2|int_q          ;
+; -0.061 ; 0.123        ; 0.184          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_3|int_q          ;
+; -0.061 ; 0.123        ; 0.184          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_4|int_q          ;
+; -0.061 ; 0.123        ; 0.184          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_5|int_q          ;
+; -0.061 ; 0.123        ; 0.184          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_6|int_q          ;
+; -0.061 ; 0.123        ; 0.184          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_7|int_q          ;
+; -0.061 ; 0.123        ; 0.184          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_8|int_q          ;
+; -0.061 ; 0.123        ; 0.184          ; Low Pulse Width  ; in_clk ; Rise       ; enARdFF:dFF_9|int_q          ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_0|int_q|clk              ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_1|int_q|clk              ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_2|int_q|clk              ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_3|int_q|clk              ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_4|int_q|clk              ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_5|int_q|clk              ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_6|int_q|clk              ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_7|int_q|clk              ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_8|int_q|clk              ;
+; 0.118  ; 0.118        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; dFF_9|int_q|clk              ;
+; 0.120  ; 0.120        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~input|o               ;
+; 0.133  ; 0.133        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~inputclkctrl|inclk[0] ;
+; 0.133  ; 0.133        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~inputclkctrl|outclk   ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~input|i               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; in_clk ; Rise       ; in_clk~input|i               ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_0|int_q          ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_1|int_q          ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_2|int_q          ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_3|int_q          ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_4|int_q          ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_5|int_q          ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_6|int_q          ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_7|int_q          ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_8|int_q          ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; in_clk ; Rise       ; enARdFF:dFF_9|int_q          ;
+; 0.866  ; 0.866        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~inputclkctrl|inclk[0] ;
+; 0.866  ; 0.866        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~inputclkctrl|outclk   ;
+; 0.880  ; 0.880        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; in_clk~input|o               ;
+; 0.881  ; 0.881        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_0|int_q|clk              ;
+; 0.881  ; 0.881        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_1|int_q|clk              ;
+; 0.881  ; 0.881        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_2|int_q|clk              ;
+; 0.881  ; 0.881        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_3|int_q|clk              ;
+; 0.881  ; 0.881        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_4|int_q|clk              ;
+; 0.881  ; 0.881        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_5|int_q|clk              ;
+; 0.881  ; 0.881        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_6|int_q|clk              ;
+; 0.881  ; 0.881        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_7|int_q|clk              ;
+; 0.881  ; 0.881        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_8|int_q|clk              ;
+; 0.881  ; 0.881        ; 0.000          ; High Pulse Width ; in_clk ; Rise       ; dFF_9|int_q|clk              ;
++--------+--------------+----------------+------------------+--------+------------+------------------------------+
+
+
++-------------------------------------------------------------------------------+
+; Setup Times                                                                   ;
++-------------------+------------+-------+-------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------------+------------+-------+-------+------------+-----------------+
+; in_changeDetected ; in_clk     ; 0.718 ; 1.237 ; Rise       ; in_clk          ;
+; in_state[*]       ; in_clk     ; 0.563 ; 1.136 ; Rise       ; in_clk          ;
+;  in_state[0]      ; in_clk     ; 0.563 ; 1.136 ; Rise       ; in_clk          ;
+;  in_state[1]      ; in_clk     ; 0.342 ; 0.904 ; Rise       ; in_clk          ;
++-------------------+------------+-------+-------+------------+-----------------+
+
+
++---------------------------------------------------------------------------------+
+; Hold Times                                                                      ;
++-------------------+------------+--------+--------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------------+------------+--------+--------+------------+-----------------+
+; in_changeDetected ; in_clk     ; -0.107 ; -0.659 ; Rise       ; in_clk          ;
+; in_state[*]       ; in_clk     ; -0.114 ; -0.651 ; Rise       ; in_clk          ;
+;  in_state[0]      ; in_clk     ; -0.300 ; -0.868 ; Rise       ; in_clk          ;
+;  in_state[1]      ; in_clk     ; -0.114 ; -0.651 ; Rise       ; in_clk          ;
++-------------------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; out_sel[*]  ; in_clk     ; 4.238 ; 4.378 ; Rise       ; in_clk          ;
+;  out_sel[0] ; in_clk     ; 4.047 ; 4.153 ; Rise       ; in_clk          ;
+;  out_sel[1] ; in_clk     ; 4.238 ; 4.378 ; Rise       ; in_clk          ;
+;  out_sel[2] ; in_clk     ; 4.238 ; 4.357 ; Rise       ; in_clk          ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                           ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; out_sel[*]  ; in_clk     ; 3.669 ; 3.758 ; Rise       ; in_clk          ;
+;  out_sel[0] ; in_clk     ; 3.669 ; 3.758 ; Rise       ; in_clk          ;
+;  out_sel[1] ; in_clk     ; 3.730 ; 3.828 ; Rise       ; in_clk          ;
+;  out_sel[2] ; in_clk     ; 3.955 ; 4.057 ; Rise       ; in_clk          ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
+---------------------------------------------
+; Fast 1200mV 0C Model Metastability Report ;
+---------------------------------------------
+No synchronizer chains to report.
+
+
++------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                          ;
++------------------+--------+-------+----------+---------+---------------------+
+; Clock            ; Setup  ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+--------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -0.904 ; 0.202 ; N/A      ; N/A     ; -3.000              ;
+;  in_clk          ; -0.904 ; 0.202 ; N/A      ; N/A     ; -3.000              ;
+; Design-wide TNS  ; -1.3   ; 0.0   ; 0.0      ; 0.0     ; -15.85              ;
+;  in_clk          ; -1.300 ; 0.000 ; N/A      ; N/A     ; -15.850             ;
++------------------+--------+-------+----------+---------+---------------------+
+
+
++-------------------------------------------------------------------------------+
+; Setup Times                                                                   ;
++-------------------+------------+-------+-------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------------+------------+-------+-------+------------+-----------------+
+; in_changeDetected ; in_clk     ; 1.624 ; 1.934 ; Rise       ; in_clk          ;
+; in_state[*]       ; in_clk     ; 1.290 ; 1.637 ; Rise       ; in_clk          ;
+;  in_state[0]      ; in_clk     ; 1.290 ; 1.637 ; Rise       ; in_clk          ;
+;  in_state[1]      ; in_clk     ; 0.814 ; 1.205 ; Rise       ; in_clk          ;
++-------------------+------------+-------+-------+------------+-----------------+
+
+
++---------------------------------------------------------------------------------+
+; Hold Times                                                                      ;
++-------------------+------------+--------+--------+------------+-----------------+
+; Data Port         ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-------------------+------------+--------+--------+------------+-----------------+
+; in_changeDetected ; in_clk     ; -0.107 ; -0.521 ; Rise       ; in_clk          ;
+; in_state[*]       ; in_clk     ; -0.114 ; -0.518 ; Rise       ; in_clk          ;
+;  in_state[0]      ; in_clk     ; -0.300 ; -0.861 ; Rise       ; in_clk          ;
+;  in_state[1]      ; in_clk     ; -0.114 ; -0.518 ; Rise       ; in_clk          ;
++-------------------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; out_sel[*]  ; in_clk     ; 8.194 ; 8.192 ; Rise       ; in_clk          ;
+;  out_sel[0] ; in_clk     ; 7.738 ; 7.717 ; Rise       ; in_clk          ;
+;  out_sel[1] ; in_clk     ; 8.194 ; 8.192 ; Rise       ; in_clk          ;
+;  out_sel[2] ; in_clk     ; 8.159 ; 8.075 ; Rise       ; in_clk          ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                           ;
++-------------+------------+-------+-------+------------+-----------------+
+; Data Port   ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-------------+------------+-------+-------+------------+-----------------+
+; out_sel[*]  ; in_clk     ; 3.669 ; 3.758 ; Rise       ; in_clk          ;
+;  out_sel[0] ; in_clk     ; 3.669 ; 3.758 ; Rise       ; in_clk          ;
+;  out_sel[1] ; in_clk     ; 3.730 ; 3.828 ; Rise       ; in_clk          ;
+;  out_sel[2] ; in_clk     ; 3.955 ; 4.057 ; Rise       ; in_clk          ;
++-------------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                                    ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin           ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; out_sel[0]    ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; out_sel[1]    ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; out_sel[2]    ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++----------------------------------------------------------------------------+
+; Input Transition Times                                                     ;
++-------------------------+--------------+-----------------+-----------------+
+; Pin                     ; I/O Standard ; 10-90 Rise Time ; 90-10 Fall Time ;
++-------------------------+--------------+-----------------+-----------------+
+; in_state[0]             ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; in_state[1]             ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; in_clk                  ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; in_reset                ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; in_changeDetected       ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_ASDO_DATA1~     ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_FLASH_nCE_nCSO~ ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_DATA0~          ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
++-------------------------+--------------+-----------------+-----------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; out_sel[0]    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 3.07e-09 V                   ; 2.37 V              ; -0.00994 V          ; 0.186 V                              ; 0.028 V                              ; 4.98e-10 s                  ; 4.96e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 3.07e-09 V                  ; 2.37 V             ; -0.00994 V         ; 0.186 V                             ; 0.028 V                             ; 4.98e-10 s                 ; 4.96e-10 s                 ; Yes                       ; Yes                       ;
+; out_sel[1]    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 3.07e-09 V                   ; 2.37 V              ; -0.00994 V          ; 0.186 V                              ; 0.028 V                              ; 4.98e-10 s                  ; 4.96e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 3.07e-09 V                  ; 2.37 V             ; -0.00994 V         ; 0.186 V                             ; 0.028 V                             ; 4.98e-10 s                 ; 4.96e-10 s                 ; Yes                       ; Yes                       ;
+; out_sel[2]    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 3.07e-09 V                   ; 2.37 V              ; -0.00994 V          ; 0.186 V                              ; 0.028 V                              ; 4.98e-10 s                  ; 4.96e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 3.07e-09 V                  ; 2.37 V             ; -0.00994 V         ; 0.186 V                             ; 0.028 V                             ; 4.98e-10 s                 ; 4.96e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.67e-09 V                   ; 2.38 V              ; -0.0485 V           ; 0.167 V                              ; 0.096 V                              ; 2.95e-10 s                  ; 2.73e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.67e-09 V                  ; 2.38 V             ; -0.0485 V          ; 0.167 V                             ; 0.096 V                             ; 2.95e-10 s                 ; 2.73e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 4.18e-09 V                   ; 2.38 V              ; -0.00483 V          ; 0.152 V                              ; 0.012 V                              ; 4.81e-10 s                  ; 6.29e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 4.18e-09 V                  ; 2.38 V             ; -0.00483 V         ; 0.152 V                             ; 0.012 V                             ; 4.81e-10 s                 ; 6.29e-10 s                 ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; out_sel[0]    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 4.67e-07 V                   ; 2.35 V              ; -0.00942 V          ; 0.116 V                              ; 0.033 V                              ; 6.66e-10 s                  ; 6.27e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 4.67e-07 V                  ; 2.35 V             ; -0.00942 V         ; 0.116 V                             ; 0.033 V                             ; 6.66e-10 s                 ; 6.27e-10 s                 ; Yes                       ; Yes                       ;
+; out_sel[1]    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 4.67e-07 V                   ; 2.35 V              ; -0.00942 V          ; 0.116 V                              ; 0.033 V                              ; 6.66e-10 s                  ; 6.27e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 4.67e-07 V                  ; 2.35 V             ; -0.00942 V         ; 0.116 V                             ; 0.033 V                             ; 6.66e-10 s                 ; 6.27e-10 s                 ; Yes                       ; Yes                       ;
+; out_sel[2]    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 4.67e-07 V                   ; 2.35 V              ; -0.00942 V          ; 0.116 V                              ; 0.033 V                              ; 6.66e-10 s                  ; 6.27e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 4.67e-07 V                  ; 2.35 V             ; -0.00942 V         ; 0.116 V                             ; 0.033 V                             ; 6.66e-10 s                 ; 6.27e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 3.75e-07 V                   ; 2.35 V              ; -0.0109 V           ; 0.084 V                              ; 0.027 V                              ; 4.31e-10 s                  ; 3.61e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 3.75e-07 V                  ; 2.35 V             ; -0.0109 V          ; 0.084 V                             ; 0.027 V                             ; 4.31e-10 s                 ; 3.61e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 6.15e-07 V                   ; 2.35 V              ; -0.00712 V          ; 0.093 V                              ; 0.02 V                               ; 6.21e-10 s                  ; 7.9e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 6.15e-07 V                  ; 2.35 V             ; -0.00712 V         ; 0.093 V                             ; 0.02 V                              ; 6.21e-10 s                 ; 7.9e-10 s                  ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; out_sel[0]    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.74e-08 V                   ; 2.71 V              ; -0.0317 V           ; 0.148 V                              ; 0.064 V                              ; 4.51e-10 s                  ; 4.15e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.74e-08 V                  ; 2.71 V             ; -0.0317 V          ; 0.148 V                             ; 0.064 V                             ; 4.51e-10 s                 ; 4.15e-10 s                 ; No                        ; Yes                       ;
+; out_sel[1]    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.74e-08 V                   ; 2.71 V              ; -0.0317 V           ; 0.148 V                              ; 0.064 V                              ; 4.51e-10 s                  ; 4.15e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.74e-08 V                  ; 2.71 V             ; -0.0317 V          ; 0.148 V                             ; 0.064 V                             ; 4.51e-10 s                 ; 4.15e-10 s                 ; No                        ; Yes                       ;
+; out_sel[2]    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.74e-08 V                   ; 2.71 V              ; -0.0317 V           ; 0.148 V                              ; 0.064 V                              ; 4.51e-10 s                  ; 4.15e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 2.74e-08 V                  ; 2.71 V             ; -0.0317 V          ; 0.148 V                             ; 0.064 V                             ; 4.51e-10 s                 ; 4.15e-10 s                 ; No                        ; Yes                       ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.22e-08 V                   ; 2.74 V              ; -0.06 V             ; 0.158 V                              ; 0.08 V                               ; 2.68e-10 s                  ; 2.19e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 2.22e-08 V                  ; 2.74 V             ; -0.06 V            ; 0.158 V                             ; 0.08 V                              ; 2.68e-10 s                 ; 2.19e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 3.54e-08 V                   ; 2.7 V               ; -0.00943 V          ; 0.276 V                              ; 0.035 V                              ; 3.19e-10 s                  ; 4.99e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 3.54e-08 V                  ; 2.7 V              ; -0.00943 V         ; 0.276 V                             ; 0.035 V                             ; 3.19e-10 s                 ; 4.99e-10 s                 ; No                        ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; in_clk     ; in_clk   ; 22       ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; in_clk     ; in_clk   ; 22       ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 4     ; 4    ;
+; Unconstrained Input Port Paths  ; 22    ; 22   ;
+; Unconstrained Output Ports      ; 3     ; 3    ;
+; Unconstrained Output Port Paths ; 13    ; 13   ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Mon Dec 01 19:46:31 2025
+Info: Command: quartus_sta UART -c UART
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (21077): Core supply voltage is 1.2V
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'UART.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name in_clk in_clk
+Info (332143): No user constrained clock uncertainty found in the design. Calling "derive_clock_uncertainty"
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1200mV 85C Model
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case setup slack is -0.904
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.904        -1.300 in_clk 
+Info (332146): Worst-case hold slack is 0.458
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.458         0.000 in_clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -3.000       -15.850 in_clk 
+Info: Analyzing Slow 1200mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case setup slack is -0.709
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.709        -0.839 in_clk 
+Info (332146): Worst-case hold slack is 0.421
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.421         0.000 in_clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -3.000       -15.850 in_clk 
+Info: Analyzing Fast 1200mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Info (332146): Worst-case setup slack is 0.068
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.068         0.000 in_clk 
+Info (332146): Worst-case hold slack is 0.202
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.202         0.000 in_clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -3.000       -13.610 in_clk 
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 5 warnings
+    Info: Peak virtual memory: 4655 megabytes
+    Info: Processing ended: Mon Dec 01 19:46:37 2025
+    Info: Elapsed time: 00:00:06
+    Info: Total CPU time (on all processors): 00:00:03
+
+
